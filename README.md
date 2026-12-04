@@ -10,15 +10,30 @@ Requires Python 3.10 or later and uses only the standard library. From the proje
 python3 main.py
 ```
 
-## Try it
+## Try it with a demo ledger
 
-1. Choose **1** and add an expense of `2500` in `Food` with the description `Lunch`.
-2. Choose **1** again and add `1500` in `Transport` with the description `Bus fare`.
-3. Choose **3** to see the total of `4000`. Choose **4** and enter `food` to see the category total of `2500`.
-4. Choose **5** and enter the displayed ID for the transport expense. Choose **3** again to see the new total of `2500`.
-5. Choose **6** to exit. Restart the app and choose **2** to see the saved lunch expense.
+From the project directory, run the command below. It uses `demo-expenses.json` so you can try the app with a separate ledger. The expected results assume that this demo file is new. If you’ve already used it, choose a new filename in the command.
 
-The expected totals assume an empty ledger at the start. Enter amounts as positive whole numbers in a consistent unit. Category searches ignore capitalization and surrounding spaces.
+```bash
+python3 -B -c 'from main import main; main("demo-expenses.json")'
+```
+
+When the menu appears, follow these steps. Press **Enter** after each value. The app asks for the amount, category, and description on separate lines.
+
+| Step | Menu option | What to type at the next prompts | Expected result |
+| --- | --- | --- | --- |
+| 1 | `1` — Add an expense | Amount `2500`, category `Food`, description `Lunch` | `Expense added.` |
+| 2 | `1` — Add an expense | Amount `1500`, category `Transport`, description `Bus fare` | `Expense added.` |
+| 3 | `2` — View all expenses | | Lunch appears as ID `1` and Bus fare as ID `2`. |
+| 4 | `3` — Show total spending | | `Total spending: 4000` |
+| 5 | `4` — Show spending by category | Category `food` | `Total for food: 2500` |
+| 6 | `5` — Delete an expense | Expense ID `2` | `Expense deleted.` |
+| 7 | `3` — Show total spending | | `Total spending: 2500` |
+| 8 | `6` — Exit | | The app closes. |
+
+Run the same demo command again and choose `2`. You should see Lunch still saved under ID `1`.
+
+Enter amounts as positive whole numbers in a consistent unit. Category searches ignore capitalization and surrounding spaces.
 
 ## Data and code
 
